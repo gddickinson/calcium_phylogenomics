@@ -187,7 +187,7 @@ def main():
     print("\n[Step 7] Generating Visualizations")
     print("-" * 80)
     
-    output_dir = Path("results")
+    output_dir = Path(__file__).parent.parent / "results"
     output_dir.mkdir(exist_ok=True)
     
     # Plot trait correlation
