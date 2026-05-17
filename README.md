@@ -362,3 +362,7 @@ Methods based on:
 - Plant Ca²⁺ signaling literature
 
 
+
+
+---
+*Built with AI assistance from [Claude (Anthropic)](https://claude.com/).*
