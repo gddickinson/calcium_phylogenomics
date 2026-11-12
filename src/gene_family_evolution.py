@@ -270,13 +270,18 @@ class FunctionalEnrichmentAnalyzer:
         """
         results = []
         
-        n_expanded = len(expanded_families)
-        n_total = len(all_families)
+        # The 2x2 tables are built within the universe of all_families: category or expanded
+        # families outside it would otherwise give negative or wrong cells.
+        universe = set(all_families)
+        expanded = set(expanded_families) & universe
+        n_expanded = len(expanded)
+        n_total = len(universe)
         
         for category, category_families in functional_categories.items():
+            category_families = set(category_families) & universe
             # 2x2 contingency table
-            in_cat_expanded = len(set(expanded_families) & set(category_families))
-            in_cat_not_expanded = len(set(category_families) - set(expanded_families))
+            in_cat_expanded = len(expanded & category_families)
+            in_cat_not_expanded = len(category_families - expanded)
             not_cat_expanded = n_expanded - in_cat_expanded
             not_cat_not_expanded = n_total - n_expanded - in_cat_not_expanded
             
@@ -291,7 +296,7 @@ class FunctionalEnrichmentAnalyzer:
             results.append({
                 'category': category,
                 'n_expanded': in_cat_expanded,
-                'n_category': len(category_families),
+                'n_category': len(category_families),  # within all_families
                 'odds_ratio': oddsratio,
                 'p_value': p_value,
                 'enriched': p_value < 0.05
@@ -328,22 +333,24 @@ class EvolutionaryRateAnalyzer:
         """
         total_change = 0
         total_time = 0
+        # Only species with a branch length are measured (for the change and for the birth/death split).
+        measured = {sp: c for sp, c in copy_numbers.items() if sp in branch_lengths}
         
-        for species, count in copy_numbers.items():
-            if species in branch_lengths:
-                change = abs(count - ancestral_count)
-                total_change += change
-                total_time += branch_lengths[species]
+        for species, count in measured.items():
+            change = abs(count - ancestral_count)
+            total_change += change
+            total_time += branch_lengths[species]
         
         if total_time == 0:
-            return {'birth_rate': 0, 'death_rate': 0, 'net_rate': 0}
+            return {'birth_rate': 0, 'death_rate': 0, 'net_rate': 0,
+                    'total_change': total_change, 'total_time': total_time}
         
         # Simple estimate: rate = total change / total time
         rate = total_change / total_time
         
         # Partition into birth and death (simplified)
-        expansions = sum(1 for c in copy_numbers.values() if c > ancestral_count)
-        contractions = sum(1 for c in copy_numbers.values() if c < ancestral_count)
+        expansions = sum(1 for c in measured.values() if c > ancestral_count)
+        contractions = sum(1 for c in measured.values() if c < ancestral_count)
         
         total_events = expansions + contractions
         if total_events > 0:
