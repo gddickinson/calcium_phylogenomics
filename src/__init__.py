@@ -11,6 +11,7 @@ Modules:
 - gene_family_evolution: Gene family expansion/contraction analysis
 - visualization: Plotting and visualization tools
 - gui_app: Tabbed GUI interface
+- example_data: the illustrative demo values (not results) shared by GUI, examples and web
 
 Author: George (2025)
 License: MIT
@@ -24,6 +25,7 @@ from . import orthology
 from . import gene_family_evolution
 from . import visualization
 from . import gui_app
+from . import example_data
 
 __all__ = [
     'genome_data',
@@ -31,4 +33,5 @@ __all__ = [
     'gene_family_evolution',
     'visualization',
     'gui_app',
+    'example_data',
 ]

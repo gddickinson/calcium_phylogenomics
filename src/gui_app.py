@@ -28,6 +28,7 @@ from gene_family_evolution import (GeneFamilyProfile, ExpansionContractionAnalyz
                                    EvolutionaryRateAnalyzer)
 from visualization import (GeneFamilyPlotter, PresenceAbsencePlotter,
                           TraitCorrelationPlotter)
+from example_data import EXAMPLE_COPY_NUMBERS, example_counts
 
 
 class CalciumPhylogenomicsGUI:
@@ -613,19 +614,17 @@ Useful for:
             messagebox.showwarning("Warning", "Select a gene family")
             return
         
-        # Example CPK counts
-        cpk_counts = {
-            'CHLRE': 2,
-            'MARPO': 15,
-            'SELMO': 18,
-            'PICAB': 25,
-            'AMBTR': 28,
-            'ORYSA': 31,
-            'ARATH': 34
-        }
+        # Illustrative example counts (src/example_data.py); only families the example has
+        example = example_counts(family_id)
+        if example is None:
+            messagebox.showwarning(
+                "Warning",
+                f"No example copy numbers for {family_id}. The built-in (illustrative) example has: "
+                + ", ".join(EXAMPLE_COPY_NUMBERS))
+            return
         
         # Filter to available species
-        copy_numbers = {sp: count for sp, count in cpk_counts.items() 
+        copy_numbers = {sp: count for sp, count in example.items() 
                        if self.genome_db.get_species(sp)}
         
         if not copy_numbers:

@@ -33,4 +33,4 @@ testpaths = ["tests"]
 [tool.setuptools]
 # The modules in src/ import each other by flat name (as tests/ and examples/ do), so install them as top-level modules.
 package-dir = { "" = "src" }
-py-modules = ["genome_data", "orthology", "gene_family_evolution", "visualization", "gui_app"]
+py-modules = ["genome_data", "orthology", "gene_family_evolution", "visualization", "gui_app", "example_data"]
