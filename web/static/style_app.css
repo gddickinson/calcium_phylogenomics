@@ -1,0 +1,37 @@
+/* Project accents (leaf green / calcium amber / sky blue) and page styles for Calcium Phylogenomics. Shared theme: style.css. */
+:root { --accent:#7ee787; --accent2:#ffb347; --accent3:#5cc8ff; --glow:rgba(126,231,135,.12); }
+button, .btn { color:#04140a; }
+.seg button.on { color:#04140a; }
+.callout.illus { border-left-color:var(--warn); background:rgba(255,210,63,.07); }
+.callout.illus b { color:var(--warn); }
+.plot { width:100%; height:auto; display:block; font:11px var(--mono); }
+.plot text { fill:var(--mute); }
+.plot .axis-label { fill:var(--ink); font-size:12px; }
+.plot .val, .plot .lab { fill:var(--ink); }
+.plot .grid-l { stroke:var(--line); stroke-width:.7; }
+.plot .axis-box { fill:none; stroke:var(--line); }
+.plot .bar { fill:#8a97b8; }
+.plot .bar.exp { fill:var(--accent2); }
+.plot .bar.con { fill:var(--accent3); }
+.plot .ref-l { stroke:var(--ink); stroke-width:1; stroke-dasharray:4 3; opacity:.7; }
+.plot .ref-t { fill:var(--ink); font-size:10px; }
+.plot .fit-l { stroke:var(--accent2); stroke-width:2; stroke-dasharray:6 4; }
+.plot .dot { fill:var(--accent); stroke:var(--bg); stroke-width:2; }
+.plot .hm { fill:var(--accent); }
+.plot .hm.hm-abs { fill:#2a3352; fill-opacity:1; }
+.plot .hm-na { fill:none; stroke:var(--line); stroke-dasharray:2 2; }
+.plot g:hover .bar, .plot g:hover .dot, .plot g:hover .hm { stroke:var(--ink); stroke-width:1.5; }
+.plot.hmap { margin:0; }
+.legend { display:flex; flex-wrap:wrap; gap:4px 16px; font-size:12px; color:var(--mute); margin:6px 0; }
+.legend i { display:inline-block; width:12px; height:12px; margin-right:6px; vertical-align:-1px; border-radius:2px; }
+.legend i.exp { background:var(--accent2); } .legend i.con { background:var(--accent3); } .legend i.neu { background:#8a97b8; }
+.legend i.na { border:1px dashed var(--mute); } .legend i.hi { background:var(--accent); } .legend i.lo { background:color-mix(in srgb, var(--accent) 14%, transparent); }
+.legend i.abs { background:#2a3352; }
+.stat-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:12px 0; }
+.stat-grid div { background:rgba(12,16,32,.92); border:1px solid var(--line); border-radius:4px; padding:8px 12px; }
+.stat-grid b { display:block; font:600 20px var(--mono); } .stat-grid span { color:var(--mute); font-size:12px; }
+textarea.data { min-height:220px; white-space:pre; overflow-wrap:normal; }
+.checks { display:flex; flex-wrap:wrap; gap:4px 14px; } .checks label { display:inline-flex; align-items:center; gap:6px; margin:4px 0; color:var(--ink); }
+td.num { font-family:var(--mono); white-space:nowrap; }
+.yes { color:var(--good); } .no { color:var(--mute); }
+.plot.sc { max-width:640px; }
