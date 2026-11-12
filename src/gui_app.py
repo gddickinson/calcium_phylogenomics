@@ -28,7 +28,8 @@ from gene_family_evolution import (GeneFamilyProfile, ExpansionContractionAnalyz
                                    EvolutionaryRateAnalyzer)
 from visualization import (GeneFamilyPlotter, PresenceAbsencePlotter,
                           TraitCorrelationPlotter)
-from example_data import EXAMPLE_COPY_NUMBERS, example_counts
+from example_data import (EXAMPLE_BRANCH_LENGTHS, EXAMPLE_COPY_NUMBERS, EXAMPLE_DROUGHT_SCORES,
+                          example_counts)
 
 
 class CalciumPhylogenomicsGUI:
@@ -746,16 +747,8 @@ Statistics:
         
         profile = self.gene_families[family_id]
         
-        # Example branch lengths
-        branch_lengths = {
-            'CHLRE': 1.0,
-            'MARPO': 0.8,
-            'SELMO': 0.6,
-            'PICAB': 0.4,
-            'AMBTR': 0.3,
-            'ORYSA': 0.25,
-            'ARATH': 0.25
-        }
+        # Illustrative example branch lengths (src/example_data.py)
+        branch_lengths = EXAMPLE_BRANCH_LENGTHS
         
         analyzer = EvolutionaryRateAnalyzer()
         rates = analyzer.calculate_birth_death_rates(
@@ -783,11 +776,9 @@ Statistics:
             messagebox.showwarning("Warning", "Load database first")
             return
         
-        cpk_counts = {'CHLRE': 2, 'MARPO': 15, 'SELMO': 18, 'PICAB': 25,
-                     'AMBTR': 28, 'ORYSA': 31, 'ARATH': 34}
-        
-        drought_scores = {'CHLRE': 1, 'MARPO': 3, 'SELMO': 5, 'PICAB': 8,
-                         'AMBTR': 6, 'ORYSA': 7, 'ARATH': 6}
+        # Illustrative example values (src/example_data.py), not results
+        cpk_counts = example_counts('CPK')
+        drought_scores = EXAMPLE_DROUGHT_SCORES
         
         gene_counts = [cpk_counts[sp] for sp in drought_scores.keys()]
         drought_vals = list(drought_scores.values())
@@ -795,7 +786,7 @@ Statistics:
         from scipy.stats import pearsonr
         r, p_val = pearsonr(gene_counts, drought_vals)
         
-        result = """CPK COUNT vs DROUGHT TOLERANCE
+        result = """CPK COUNT vs DROUGHT TOLERANCE (illustrative example values, not results)
 
 Hypothesis: More CPK genes → better drought tolerance
 
@@ -834,9 +825,9 @@ Effect size: {'Large' if abs(r) > 0.5 else 'Medium' if abs(r) > 0.3 else 'Small'
     
     def analyze_land_innovations(self):
         """Analyze land plant innovations."""
-        result = """LAND PLANT INNOVATIONS
+        result = """LAND PLANT INNOVATIONS (hypotheses and illustrative example numbers, not results)
 
-Key innovations during land colonization:
+Patterns this toolkit is meant to test:
 
 CPK Family:
   Algae: 2 copies
@@ -855,7 +846,7 @@ Hypothesis:
   - Root development
   - Pathogen defense
   
-Evidence:
+What would support it (to be tested on real genomes):
   1. Massive CPK expansion
   2. Novel CBL/CIPK system
   3. GLR diversification
@@ -926,8 +917,10 @@ Evidence:
     
     def plot_trait_correlation(self):
         """Plot trait correlation."""
-        cpk_counts = [2, 15, 18, 25, 28, 31, 34]
-        drought = [1, 3, 5, 8, 6, 7, 6]
+        # Illustrative example values (src/example_data.py), not results
+        cpk = example_counts('CPK')
+        cpk_counts = [cpk[sp] for sp in EXAMPLE_DROUGHT_SCORES]
+        drought = list(EXAMPLE_DROUGHT_SCORES.values())
         
         TraitCorrelationPlotter.plot_trait_correlation(
             cpk_counts, drought, "Drought Tolerance Score",

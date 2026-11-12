@@ -150,6 +150,32 @@ GeneFamilyPlotter.plot_copy_number_heatmap(
 )
 ```
 
+## Web interface
+
+![Expansion page](docs/img/expansion.png)
+
+A browser version of the toolkit's analyses: load a copy-number table (CSV/TSV, one row per species) or an OrthoFinder
+`Orthogroups.tsv`, then explore expansion/contraction and clade tests, birth-death rates, trait correlation, functional
+enrichment and copy-number plots. The built-in example dataset is **illustrative, not results** and is labelled so on
+every page.
+
+- **Static site** (GitHub Pages): https://gddickinson.github.io/calcium_phylogenomics/ - the analyses run in your browser
+  in a JavaScript port (`web/static/cp_engine.js`, `cp_stats.js`) that the tests check against the Python code and scipy
+  (`tests/fixtures/engine_fixture.json`). Your data stay in your browser.
+- **Run the web app locally** (analyses run in Python):
+
+```bash
+pip install -r requirements-web.txt
+python run_web.py            # http://127.0.0.1:8207
+```
+
+| Trait correlation | Plots | Data |
+|---|---|---|
+| ![Traits](docs/img/traits.png) | ![Plots](docs/img/plots.png) | ![Data](docs/img/data.png) |
+
+Tests: `python -m pytest -q tests` (includes `tests/test_web.py`) and `node web/static/cp_engine.test.mjs`.
+Regenerate the JS-vs-Python fixture with `python scripts/make_engine_fixture.py`.
+
 ## Project Structure
 
 ```
@@ -207,7 +233,7 @@ orthofinder -f proteomes/ -o results/ -t 32
 # - Species_Tree/ (phylogenetic tree)
 ```
 
-**Result**: ~20,000-30,000 orthogroups
+**Expected**: ~20,000-30,000 orthogroups
 
 ### Phase 3: Ca²⁺ Gene Family Identification
 
@@ -260,18 +286,22 @@ orthofinder -f proteomes/ -o results/ -t 32
 - Module detection
 - Network comparison
 
-## Expected Results
+## Hypotheses to test (not results)
+
+> **Status:** this repository is a toolkit; no genome-scale analysis has been run with it yet. The patterns and
+> numbers in this section are *expectations and hypotheses* drawn from the literature and the project plan, not
+> findings of this project.
 
 ### Overall Patterns
 
-From 1000+ plant genomes:
+Expected scale from 1000+ plant genomes:
 - **Total orthogroups**: 25,000-30,000
 - **Ca²⁺ families analyzed**: 30-40 major families
 - **Single-copy orthologs**: 2,000-3,000 (for phylogeny)
 
 ### Ca²⁺ Signaling Evolution
 
-**Major findings expected**:
+**Hypothesised patterns** (to be tested):
 
 1. **Land colonization** (450 MYA):
    - Massive CPK expansion (2 → 30+ copies)
@@ -300,7 +330,12 @@ From 1000+ plant genomes:
 - GLR diversity correlates with root complexity
 - CBL/CIPK correlates with ion homeostasis
 
-## Example Output
+## Illustrative example output (not results)
+
+> The output below is a *mock-up* of what a finished analysis report could look like. Its numbers (copy numbers,
+> p-value, birth rate, the drought correlation) are illustrative placeholders, not computed results. The runnable
+> example (`examples/example_workflow.py`, the GUI demo and the web app) uses the hand-typed illustrative values in
+> `src/example_data.py`.
 
 ### Gene Family Summary
 

@@ -4,6 +4,10 @@ Example Workflow: Analyzing CPK Family Evolution
 
 This script demonstrates the complete workflow for analyzing
 calcium-dependent protein kinase (CPK) evolution across plants.
+
+All copy numbers, branch lengths and drought scores are the ILLUSTRATIVE example
+values in src/example_data.py, not results; the printed summary only shows what
+the analyses report on them.
 """
 
 import sys
@@ -18,6 +22,8 @@ from gene_family_evolution import (GeneFamilyProfile,
                                    ExpansionContractionAnalyzer,
                                    CladSpecificAnalyzer)
 from visualization import GeneFamilyPlotter, TraitCorrelationPlotter
+from example_data import (EXAMPLE_ANCESTRAL_COUNT, EXAMPLE_BRANCH_LENGTHS,
+                          EXAMPLE_DROUGHT_SCORES, example_counts)
 import pandas as pd
 import numpy as np
 
@@ -43,15 +49,7 @@ def main():
     print("\n[Step 2] CPK Gene Family Profiling")
     print("-" * 80)
     
-    cpk_counts = {
-        'CHLRE': 2,   # Chlamydomonas (green alga)
-        'MARPO': 15,  # Marchantia (liverwort)
-        'SELMO': 18,  # Selaginella (lycophyte)
-        'PICAB': 25,  # Picea (Norway spruce)
-        'AMBTR': 28,  # Amborella (basal angiosperm)
-        'ORYSA': 31,  # Oryza (rice)
-        'ARATH': 34   # Arabidopsis
-    }
+    cpk_counts = example_counts('CPK')  # illustrative example values
     
     profile = GeneFamilyProfile(
         family_id="CPK",
@@ -76,7 +74,7 @@ def main():
     # Detect expansions (>2× ancestral count)
     expansions = analyzer.detect_expansions(
         cpk_counts,
-        ancestral_count=2,  # Chlamydomonas has 2 CPKs
+        ancestral_count=EXAMPLE_ANCESTRAL_COUNT,  # the Chlamydomonas count in the example
         fold_change_threshold=2.0
     )
     
@@ -131,15 +129,7 @@ def main():
     print("-" * 80)
     
     # Branch lengths (approximate, in substitutions per site)
-    branch_lengths = {
-        'CHLRE': 1.0,   # Long branch
-        'MARPO': 0.8,
-        'SELMO': 0.6,
-        'PICAB': 0.4,
-        'AMBTR': 0.3,
-        'ORYSA': 0.25,
-        'ARATH': 0.25
-    }
+    branch_lengths = EXAMPLE_BRANCH_LENGTHS
     
     from gene_family_evolution import EvolutionaryRateAnalyzer
     rate_analyzer = EvolutionaryRateAnalyzer()
@@ -161,16 +151,8 @@ def main():
     print("-" * 80)
     
     # Example: CPK count vs drought tolerance
-    # (Higher CPKs → better stress response)
-    drought_scores = {
-        'CHLRE': 1,  # Aquatic
-        'MARPO': 3,  # Moderate
-        'SELMO': 5,
-        'PICAB': 8,  # Highly tolerant
-        'AMBTR': 6,
-        'ORYSA': 7,
-        'ARATH': 6
-    }
+    # (illustrative hypothesis: more CPKs, better stress response)
+    drought_scores = EXAMPLE_DROUGHT_SCORES  # illustrative scores
     
     gene_counts_list = [cpk_counts[sp] for sp in drought_scores.keys()]
     drought_list = list(drought_scores.values())
@@ -201,7 +183,7 @@ def main():
     
     # Summary
     print("\n" + "=" * 80)
-    print("SUMMARY")
+    print("SUMMARY OF THE ILLUSTRATIVE EXAMPLE (example values, not results)")
     print("=" * 80)
     print(f"""
 CPK Family Evolution:
@@ -210,16 +192,16 @@ Ancestral State (Chlorophyta): 2 copies
 Land Plant Expansion: {np.mean(land_counts)/2:.1f}× increase
 Peak Diversity (Eudicots): {max_count} copies
 
-Key Findings:
-1. Massive expansion during land colonization
-2. Continued diversification in angiosperms
-3. Strong correlation with drought tolerance (r={r:.2f})
-4. Positive birth rate ({rates['birth_rate']:.3f} genes/unit)
+What the analyses report on these example values:
+1. Expansion relative to the ancestral count in land plants
+2. Higher counts in the angiosperms of the example
+3. Correlation with the example drought scores (r={r:.2f})
+4. Birth rate {rates['birth_rate']:.3f} genes/unit
 
-Evolutionary Interpretation:
-CPKs expanded dramatically as plants colonized land, likely
-facilitating adaptation to terrestrial stresses including
-drought, temperature fluctuations, and pathogen defense.
+Hypothesis this toolkit is built to test on real genomes:
+CPKs expanded as plants colonized land, possibly facilitating
+adaptation to terrestrial stresses (drought, temperature,
+pathogens). These example numbers are not evidence for it.
 
 Next Steps:
 1. Extend to 1000+ genomes for comprehensive analysis
