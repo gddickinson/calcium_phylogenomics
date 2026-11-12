@@ -902,8 +902,9 @@ Evidence:
         family_sizes = [og.n_genes for og in self.orthology_db.orthogroups.values()]
         
         self.vis_figure.clear()
+        ax = self.vis_figure.add_subplot(111)
         
-        GeneFamilyPlotter.plot_family_size_distribution(family_sizes, output_path=None)
+        GeneFamilyPlotter.plot_family_size_distribution(family_sizes, ax=ax)
         
         self.vis_canvas.draw()
     
@@ -917,8 +918,9 @@ Evidence:
         pa_matrix = pa_matrix.head(20)
         
         self.vis_figure.clear()
+        ax = self.vis_figure.add_subplot(111)
         
-        PresenceAbsencePlotter.plot_presence_absence(pa_matrix, output_path=None)
+        PresenceAbsencePlotter.plot_presence_absence(pa_matrix, ax=ax)
         
         self.vis_canvas.draw()
     

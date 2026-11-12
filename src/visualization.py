@@ -87,9 +87,12 @@ class GeneFamilyPlotter:
     
     @staticmethod
     def plot_family_size_distribution(family_sizes: List[int],
-                                      output_path: Optional[str] = None):
-        """Plot distribution of gene family sizes."""
-        fig, ax = plt.subplots(figsize=(10, 6))
+                                      output_path: Optional[str] = None,
+                                      ax=None):
+        """Plot distribution of gene family sizes (on `ax` if given, e.g. a GUI-embedded figure)."""
+        embedded = ax is not None
+        if not embedded:
+            fig, ax = plt.subplots(figsize=(10, 6))
         
         ax.hist(family_sizes, bins=30, color='steelblue', 
                edgecolor='black', alpha=0.7)
@@ -105,6 +108,8 @@ class GeneFamilyPlotter:
                   label=f'Median: {median:.0f}')
         ax.legend()
         
+        if embedded:
+            return ax
         if output_path:
             plt.savefig(output_path, dpi=150, bbox_inches='tight')
             plt.close()
@@ -153,7 +158,8 @@ class PresenceAbsencePlotter:
     @staticmethod
     def plot_presence_absence(pa_matrix: pd.DataFrame,
                              output_path: Optional[str] = None,
-                             title: str = "Gene Family Presence/Absence"):
+                             title: str = "Gene Family Presence/Absence",
+                             ax=None):
         """
         Plot presence/absence matrix.
         
@@ -161,8 +167,11 @@ class PresenceAbsencePlotter:
         ----------
         pa_matrix : pd.DataFrame
             Binary matrix (1=present, 0=absent)
+        ax : optional matplotlib Axes to draw on (e.g. a GUI-embedded figure); then nothing is shown or saved
         """
-        fig, ax = plt.subplots(figsize=(12, 10))
+        embedded = ax is not None
+        if not embedded:
+            fig, ax = plt.subplots(figsize=(12, 10))
         
         sns.heatmap(pa_matrix, cmap='RdYlGn', vmin=0, vmax=1,
                    cbar_kws={'label': 'Present (1) / Absent (0)'},
@@ -172,6 +181,9 @@ class PresenceAbsencePlotter:
         ax.set_ylabel('Gene Family', fontsize=12, fontweight='bold')
         ax.set_title(title, fontsize=14, fontweight='bold')
         
+        if embedded:
+            ax.tick_params(axis='x', labelrotation=45)
+            return ax
         plt.xticks(rotation=45, ha='right')
         plt.tight_layout()
         

@@ -40,3 +40,15 @@ def test_cpk_example_still_analysed(gui):
     gui.family_var.set("CPK")
     gui.analyze_family_evolution()
     assert gui.gene_families["CPK"].copy_numbers["ARATH"] == 34
+
+
+@pytest.mark.parametrize("method", ["plot_family_size_dist", "plot_presence_absence"])
+def test_plots_are_drawn_in_the_embedded_figure(gui, monkeypatch, method):
+    """These two plots were drawn on a separate pyplot figure (plt.show) while the GUI's own panel was cleared."""
+    import matplotlib.pyplot as plt
+    shown = []
+    monkeypatch.setattr(plt, "show", lambda *a, **k: shown.append(1))
+    gui.load_example_orthogroups()
+    getattr(gui, method)()
+    assert not shown
+    assert gui.vis_figure.axes and gui.vis_figure.axes[0].has_data()
